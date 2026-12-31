@@ -1,12 +1,10 @@
 /* NOVA Draw · 纯 Web Audio 合成音效引擎（无外部音频文件） */
-(function () {
-  'use strict';
 
-  const clamp = function (value, min, max) {
+const clamp = function (value, min, max) {
     return Math.max(min, Math.min(max, value));
   };
 
-  class NovaSoundEngine {
+export class NovaSoundEngine {
     constructor() {
       this.ctx = null;
       this.master = null;
@@ -458,6 +456,3 @@
       }
     }
   }
-
-  window.NovaSoundEngine = NovaSoundEngine;
-})();

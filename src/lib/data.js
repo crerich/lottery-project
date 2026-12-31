@@ -1,9 +1,7 @@
 /* NOVA Draw · 演示数据与全局配置 */
-(function () {
-  'use strict';
 
-  /* 演示名单：姓名、部门。编号会按顺序自动生成。 */
-  const SAMPLE_PEOPLE = [
+/* 演示名单：姓名、部门。编号会按顺序自动生成。 */
+export const SAMPLE_PEOPLE = [
     ['沈星遥', '产品中心'],
     ['林知夏', '研发中心'],
     ['周予安', '设计中心'],
@@ -95,7 +93,7 @@
   ];
 
   /* 奖项主题色：颜色键保存在数据中，实际色值只从这里读取。 */
-  const PRIZE_COLORS = {
+export const PRIZE_COLORS = {
     mint: { label: '星云青', hex: '#5EEAD4', second: '#C9FFF7', rgb: '94 234 212' },
     sky: { label: '电光蓝', hex: '#6BB8FF', second: '#CBE9FF', rgb: '107 184 255' },
     violet: { label: '脉冲紫', hex: '#AF96FF', second: '#E5DCFF', rgb: '175 150 255' },
@@ -104,7 +102,7 @@
     rose: { label: '星莓红', hex: '#FF88A3', second: '#FFD3DE', rgb: '255 136 163' }
   };
 
-  const DEFAULT_PRIZES = [
+export const DEFAULT_PRIZES = [
     { id: 'prize-lucky', name: '幸运奖', total: 20, batch: 5, color: 'mint' },
     { id: 'prize-third', name: '三等奖', total: 10, batch: 5, color: 'sky' },
     { id: 'prize-second', name: '二等奖', total: 5, batch: 5, color: 'violet' },
@@ -112,7 +110,7 @@
     { id: 'prize-grand', name: '特等奖', total: 1, batch: 1, color: 'gold' }
   ];
 
-  const LIMITS = {
+export const LIMITS = {
     participants: 5000,
     prizes: 30,
     nameLength: 24,
@@ -125,7 +123,7 @@
     maxPrizeTotal: 999
   };
 
-  function buildDefaultState() {
+  export function buildDefaultState() {
     const participants = SAMPLE_PEOPLE.map(function (row, index) {
       const serial = String(index + 1).padStart(3, '0');
       return {
@@ -162,12 +160,8 @@
     };
   }
 
-  window.NovaData = {
-    SAMPLE_PEOPLE: SAMPLE_PEOPLE,
-    PRIZE_COLORS: PRIZE_COLORS,
-    PRIZE_COLOR_KEYS: Object.keys(PRIZE_COLORS),
-    DEFAULT_PRIZES: DEFAULT_PRIZES,
-    LIMITS: LIMITS,
-    buildDefaultState: buildDefaultState
-  };
-})();
+export const PRIZE_COLOR_KEYS = Object.keys(PRIZE_COLORS)
+
+export function colorOf(key) {
+  return PRIZE_COLORS[key] || PRIZE_COLORS.mint
+}

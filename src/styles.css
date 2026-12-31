@@ -1087,10 +1087,14 @@ kbd {
   box-shadow: -32px 0 80px rgba(0, 0, 0, .46);
   transform: translateX(103%);
   visibility: hidden;
-  transition: transform .42s cubic-bezier(.22, .9, .26, 1), visibility .42s;
+  transition: transform .42s cubic-bezier(.22, .9, .26, 1), visibility 0s linear .42s;
 }
 
-.app.drawer-open .drawer { transform: none; visibility: visible; }
+.app.drawer-open .drawer {
+  transform: none;
+  visibility: visible;
+  transition: transform .42s cubic-bezier(.22, .9, .26, 1), visibility 0s linear 0s;
+}
 .app.drawer-open .drawer-scrim { opacity: 1; visibility: visible; }
 
 .drawer-head { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 22px 22px 15px; }
@@ -1435,7 +1439,7 @@ kbd {
 @media (max-width: 1040px) {
   .top-stats { gap: 12px; padding-right: 12px; }
   .dock-tool { width: 48px; }
-  .dock-tool span { display: none; }
+  .dock-tool .dock-tool-label { display: none; }
   .primary-copy small { display: none; }
 }
 

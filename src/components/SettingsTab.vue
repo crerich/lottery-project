@@ -130,7 +130,7 @@
     <div class="shortcut-grid">
       <div><kbd>SPACE</kbd><span>开始 / 揭晓 / 下一奖项</span></div>
       <div><kbd>H</kbd><span>切换主持模式</span></div>
-      <div><kbd>F</kbd><span>切换全屏</span></div>
+      <div><kbd>F</kbd><span>舞台全屏</span></div>
       <div><kbd>M</kbd><span>开关抽奖音效</span></div>
       <div><kbd>ESC</kbd><span>关闭控制台 / 对话框</span></div>
     </div>

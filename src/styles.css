@@ -1968,6 +1968,23 @@ kbd {
   .orbit-action__icon svg { width: 14px; height: 14px; }
 }
 
+/* ==========================================================================
+   Stage fullscreen presentation
+   ========================================================================== */
+
+.app.presentation-mode { --dock-space: 0px; }
+
+.app.presentation-mode .topbar,
+.app.presentation-mode .host-dock,
+.app.presentation-mode .stage-foot { display: none !important; }
+
+.app.presentation-mode .stage {
+  max-width: 1920px;
+  padding: clamp(12px, 2.4vh, 28px) clamp(16px, 3.2vw, 56px) clamp(12px, 2vh, 22px);
+}
+
+.app.presentation-mode .stage-head { padding-top: clamp(4px, 1vh, 12px); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .001ms !important;

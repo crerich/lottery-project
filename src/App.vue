@@ -4,6 +4,7 @@
     :class="{
       'host-mode': state.settings.hostMode,
       'drawer-open': drawerOpen,
+      'presentation-mode': presentationMode,
     }"
     :data-mode="state.ui.mode"
     :style="accentVars"
@@ -35,6 +36,7 @@ import {
   closeDrawer,
   closeModal,
   drawerOpen,
+  fullscreenActive,
   handlePrimary,
   modal,
   persistNow,
@@ -58,6 +60,9 @@ const accentVars = computed(() => {
   }
 })
 
+/** 浏览器全屏时收起外壳，只保留抽奖舞台。 */
+const presentationMode = computed(() => fullscreenActive.value)
+
 watch(
   () => state.event.title,
   (title) => {
@@ -79,6 +84,11 @@ function onKeyDown(event) {
     if (drawerOpen.value) {
       event.preventDefault()
       closeDrawer()
+      return
+    }
+    if (document.fullscreenElement) {
+      event.preventDefault()
+      document.exitFullscreen?.().catch(() => {})
       return
     }
   }

@@ -1163,6 +1163,7 @@ export function syncFullscreenState() {
 }
 
 export async function toggleFullscreen() {
+  const wasFullscreen = !!document.fullscreenElement
   try {
     if (document.fullscreenElement) {
       await document.exitFullscreen()
@@ -1175,6 +1176,11 @@ export async function toggleFullscreen() {
     showToast('全屏请求未成功，请使用浏览器菜单进入全屏')
   }
   syncFullscreenState()
+  if (fullscreenActive.value && !wasFullscreen) {
+    showToast('舞台全屏已开启 · 按 F 或 Esc 退出', 2600)
+  } else if (wasFullscreen && !fullscreenActive.value) {
+    showToast('已退出舞台全屏', 1500)
+  }
 }
 
 /* --------------------------------------------------------------------------

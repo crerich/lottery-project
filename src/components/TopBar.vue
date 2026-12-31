@@ -70,6 +70,6 @@ import { ICONS } from '@/lib/icons'
 
 const poolCount = computed(() => eligible.value.length)
 const fullscreenLabel = computed(() =>
-  fullscreenActive.value ? '退出全屏（F）' : '切换全屏（F）',
+  fullscreenActive.value ? '退出舞台全屏（F）' : '全屏展示舞台（F）',
 )
 </script>

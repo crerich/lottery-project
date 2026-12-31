@@ -13,6 +13,9 @@
         <div class="hero-stat"><strong>{{ pad2(pendingPrizes) }}</strong><span>待揭奖项</span></div>
         <div class="hero-stat"><strong>{{ pad2(totalDrawn) }}</strong><span>已加冕</span></div>
       </div>
+      <div class="hero-action">
+        <PrimaryAction variant="hero" />
+      </div>
     </div>
     <OrbCore
       :count-text="pad2(eligibleCount)"
@@ -26,6 +29,7 @@
 <script setup>
 import { computed } from 'vue'
 import OrbCore from './OrbCore.vue'
+import PrimaryAction from './PrimaryAction.vue'
 import { eligible, prizeDrawn, state, totalDrawn } from '@/stores/lottery'
 import { pad2 } from '@/lib/utils'
 

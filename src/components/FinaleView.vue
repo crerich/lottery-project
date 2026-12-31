@@ -23,6 +23,9 @@
           <i></i>{{ prize.name }} <b>× {{ prizeDrawn(prize.id) }}</b>
         </span>
       </div>
+      <div class="hero-action">
+        <PrimaryAction variant="finale" />
+      </div>
     </div>
     <OrbCore
       :count-text="pad2(totalDrawn)"
@@ -36,6 +39,7 @@
 <script setup>
 import { computed } from 'vue'
 import OrbCore from './OrbCore.vue'
+import PrimaryAction from './PrimaryAction.vue'
 import { colorOf } from '@/lib/data'
 import { pad2 } from '@/lib/utils'
 import { prizeDrawn, state, totalDrawn } from '@/stores/lottery'

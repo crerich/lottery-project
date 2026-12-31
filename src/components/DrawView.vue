@@ -53,6 +53,7 @@
               正在从 {{ pad2(eligibleCount) }} 个候选信号中<br />锁定本轮幸运星
             </div>
             <div class="scan-progress" aria-hidden="true"><i></i></div>
+            <PrimaryAction variant="scan" />
           </div>
         </div>
       </div>
@@ -71,7 +72,10 @@
       <div class="star-lock">
         <div class="star-lock-head">
           <span class="lock-title"><i></i>STAR TRACK LOCKED <em>/ 星轨已锁定</em></span>
-          <span class="lock-meta">本轮 {{ pad2(count) }} 位 <span class="lock-meta-sep">/</span> 坐标已写入</span>
+          <div class="lock-head-right">
+            <span class="lock-meta">本轮 {{ pad2(count) }} 位 <span class="lock-meta-sep">/</span> 坐标已写入</span>
+            <PrimaryAction variant="lock" />
+          </div>
         </div>
 
         <div class="star-grid" role="list" aria-label="本轮中奖名单">
@@ -120,6 +124,7 @@
 <script setup>
 import { computed } from 'vue'
 import OrbitArena from './OrbitArena.vue'
+import PrimaryAction from './PrimaryAction.vue'
 import { ICONS } from '@/lib/icons'
 import { formatClock, nameSizeClass, pad2 } from '@/lib/utils'
 import {

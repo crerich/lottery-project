@@ -1,5 +1,5 @@
 <template>
-  <footer class="host-dock host-only" id="hostDock" aria-label="主持人控制台">
+  <footer class="host-dock host-only" id="hostDock" aria-label="主持工具栏">
     <div class="dock-prize">
       <span class="dock-prize-label">
         <template v-if="isFinale">抽奖已收官 <em>· ALL DRAWN</em></template>
@@ -34,23 +34,6 @@
         <span class="dock-prize-chevron" aria-hidden="true" v-html="ICONS.chevDown"></span>
       </div>
     </div>
-
-    <button
-      id="primaryBtn"
-      class="primary-btn"
-      type="button"
-      data-action="primary"
-      :title="primaryInfo.hint"
-      :disabled="primaryInfo.disabled"
-      @click="handlePrimary"
-    >
-      <span class="primary-icon" aria-hidden="true" v-html="ICONS[primaryInfo.icon] || ICONS.spark"></span>
-      <span class="primary-copy">
-        <strong>{{ primaryInfo.label }}</strong>
-        <small>{{ primaryInfo.hint }}</small>
-      </span>
-      <kbd>SPACE</kbd>
-    </button>
 
     <div class="dock-tools">
       <button
@@ -97,9 +80,7 @@ import { computed } from 'vue'
 import { ICONS } from '@/lib/icons'
 import {
   allDone,
-  handlePrimary,
   openDrawer,
-  primaryInfo,
   prizeDrawn,
   requestUndo,
   selectPrize,

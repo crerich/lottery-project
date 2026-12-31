@@ -94,12 +94,12 @@ export const SAMPLE_PEOPLE = [
 
   /* 奖项主题色：颜色键保存在数据中，实际色值只从这里读取。 */
 export const PRIZE_COLORS = {
-    mint: { label: '星云青', hex: '#5EEAD4', second: '#C9FFF7', rgb: '94 234 212' },
-    sky: { label: '电光蓝', hex: '#6BB8FF', second: '#CBE9FF', rgb: '107 184 255' },
-    violet: { label: '脉冲紫', hex: '#AF96FF', second: '#E5DCFF', rgb: '175 150 255' },
-    amber: { label: '琥珀金', hex: '#FFBE63', second: '#FFE7BB', rgb: '255 190 99' },
-    gold: { label: '鎏金', hex: '#FFD46B', second: '#FFF1BC', rgb: '255 212 107' },
-    rose: { label: '星莓红', hex: '#FF88A3', second: '#FFD3DE', rgb: '255 136 163' }
+    mint: { label: '星云青', hex: '#5EEAD4', second: '#C9FFF7', rgb: '94, 234, 212' },
+    sky: { label: '电光蓝', hex: '#6BB8FF', second: '#CBE9FF', rgb: '107, 184, 255' },
+    violet: { label: '脉冲紫', hex: '#AF96FF', second: '#E5DCFF', rgb: '175, 150, 255' },
+    amber: { label: '琥珀金', hex: '#FFBE63', second: '#FFE7BB', rgb: '255, 190, 99' },
+    gold: { label: '鎏金', hex: '#FFD46B', second: '#FFF1BC', rgb: '255, 212, 107' },
+    rose: { label: '星莓红', hex: '#FF88A3', second: '#FFD3DE', rgb: '255, 136, 163' }
   };
 
 export const DEFAULT_PRIZES = [

@@ -15,7 +15,6 @@ import {
   downloadFile,
   formatCsvTime,
   normalizeDate,
-  randomInt,
   readTextSmart,
   sampleUnique,
   uid,
@@ -63,7 +62,6 @@ export const state = reactive(loadInitialState())
 
 /** 抽奖滚动时的临时状态，不写入 localStorage。 */
 export const rolling = ref(null)
-export const rollingSlots = ref([])
 export const drawerOpen = ref(false)
 export const drawerTab = ref('prizes')
 export const modal = ref(null)
@@ -638,32 +636,6 @@ function clearTickTimer() {
   }
 }
 
-function makeRollingSlot() {
-  const pool = eligible.value
-  if (!pool.length) return { id: '', name: '等待中', dept: '' }
-  const person = pool[randomInt(pool.length)]
-  return { id: person.id, name: person.name, dept: person.dept || '' }
-}
-
-function fillRollingSlots(count) {
-  rollingSlots.value = Array.from({ length: count }, makeRollingSlot)
-}
-
-function rotateRollingSlots() {
-  if (!rolling.value || state.ui.mode !== 'rolling') return
-  const pool = eligible.value
-  if (!pool.length) return
-  rollingSlots.value = rollingSlots.value.map((previous) => {
-    let pick = pool[Math.floor(Math.random() * pool.length)]
-    let guard = 0
-    while (pool.length > 1 && previous && previous.name === pick.name && guard < 5) {
-      pick = pool[Math.floor(Math.random() * pool.length)]
-      guard += 1
-    }
-    return { id: pick.id, name: pick.name, dept: pick.dept || '' }
-  })
-}
-
 export function startRound() {
   if (state.ui.mode === 'rolling' || state.ui.mode === 'finale') return
   const prize = activePrize.value
@@ -677,7 +649,6 @@ export function startRound() {
   }
 
   rolling.value = { prizeId: prize.id, count, startedAt: performance.now() }
-  fillRollingSlots(count)
   state.ui.mode = 'rolling'
   state.ui.lastRoundId = null
 
@@ -690,7 +661,6 @@ export function startRound() {
         clearTickTimer()
         return
       }
-      rotateRollingSlots()
       soundCall('tick')
     }, 85)
   }
@@ -707,7 +677,6 @@ export function revealRound() {
   if (!pool.length) {
     clearTickTimer()
     rolling.value = null
-    rollingSlots.value = []
     state.ui.mode = 'idle'
     showToast('候选池已空，暂时无法揭晓')
     return
@@ -740,7 +709,6 @@ export function revealRound() {
   const confettiColor = colorOf(prize.color)
   clearTickTimer()
   rolling.value = null
-  rollingSlots.value = []
   state.history.push(entry)
   state.activePrizeId = prize.id
   state.ui.mode = 'revealed'
@@ -761,7 +729,6 @@ export function enterFinale() {
   state.ui.lastRoundId = null
   clearTickTimer()
   rolling.value = null
-  rollingSlots.value = []
   soundCall('finale')
   if (!REDUCED) window.setTimeout(fireFinaleConfetti, 140)
   announce('全部奖项已抽完，活动圆满收官。')
@@ -959,7 +926,6 @@ export function undoLastRound() {
   const removed = state.history.pop()
   clearTickTimer()
   rolling.value = null
-  rollingSlots.value = []
   if (
     removed.prizeId &&
     state.prizes.some((prize) => prize.id === removed.prizeId)
@@ -1000,7 +966,6 @@ export function clearHistoryConfirmed() {
   if (!state.history.length) return
   clearTickTimer()
   rolling.value = null
-  rollingSlots.value = []
   state.history = []
   state.ui = { mode: 'idle', lastRoundId: null }
   const pending =
@@ -1049,7 +1014,6 @@ export function applyRosterFromModal(confirmChecked) {
 export function applyRoster(items) {
   clearTickTimer()
   rolling.value = null
-  rollingSlots.value = []
   state.participants = items.map((person) => ({
     id: uid('p'),
     no: person.no || '',
@@ -1264,7 +1228,6 @@ export function exportBackup() {
 export function applyImportedState(imported) {
   clearTickTimer()
   rolling.value = null
-  rollingSlots.value = []
   Object.assign(state, normalizeState(imported))
   drawerOpen.value = false
   drawerTab.value = 'prizes'
@@ -1307,7 +1270,6 @@ export async function importBackupFile(file) {
 export function resetToDemo() {
   clearTickTimer()
   rolling.value = null
-  rollingSlots.value = []
   Object.assign(state, normalizeState(buildDefaultState()))
   drawerOpen.value = false
   drawerTab.value = 'prizes'

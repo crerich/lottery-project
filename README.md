@@ -3,6 +3,8 @@
 一套为年会现场准备的科技感抽奖程序，现已使用 **Vue 3 + Vite** 重构：
 **深空舞台 + 主持人模式 + 抽奖合成音效 + 完整名单 / 奖项 / 记录管理**。数据只保存在本机浏览器。
 
+**在线地址：<https://crerich.github.io/lottery-project/>**
+
 ![舞台待机画面](screenshots/stage.png)
 
 ![五席幸运奖揭晓画面](screenshots/winners.png)
@@ -52,6 +54,7 @@ npm run preview    # 预览生产构建，默认 http://127.0.0.1:5173
 - 如果 5173 已被占用，Vite 会自动递增端口；新端口是新的来源地址，看不到旧端口的数据。
 - 因此请全程使用同一种启动方式和同一个浏览器；如果换了地址，请用「活动备份 JSON」导入 / 导出迁移。
 - 旧静态版（`file://.../index.html` 或 `http://127.0.0.1:8765`）的 localStorage 属于另一个来源。旧版可在控制台导出活动备份 JSON，再在 Vue 版「设置 → 导入活动备份」中恢复；备份文件结构保持兼容。
+- GitHub Pages 线上地址同样按来源隔离：线上打开的名单与中奖记录只保存在操作它的浏览器里，不会上传到 GitHub，也不能从另一台设备看到同一份现场进度。
 
 ## 三个页面状态
 
@@ -178,10 +181,18 @@ localStorage 按浏览器来源地址隔离。`npm run dev` 和 `npm run preview
 **手机能用吗？**
 界面做了窄屏适配，可以操作，但主持人模式按钮和舞台动画为投影大屏设计，正式活动建议使用电脑 + 投影。
 
+## 线上部署
+
+- 线上站点：<https://crerich.github.io/lottery-project/>（GitHub Pages，从 `gh-pages` 分支发布）。
+- 每次推送 `main` 分支，`.github/workflows/deploy.yml` 会执行 `npm ci`、`npm run build`，并把 `dist/` 发布到 `gh-pages` 分支，由 GitHub Pages 自动更新线上站点。
+- 如 Pages 发布源需要重新设置：仓库 **Settings → Pages → Build and deployment → Source** 选择 **Deploy from a branch**，Branch 选择 `gh-pages` / `(root)`。
+- 本地 `npm run preview` 与线上使用同一套生产构建配置（Vite `base: './'`），可直接用于线上部署。
+
 ## Vue 工程结构
 
 ```text
 lottery/
+├── .github/workflows/deploy.yml 推送 main 后构建并发布 gh-pages
 ├── index.html                    Vite 入口页面
 ├── package.json                  Vue / Vite 依赖与脚本
 ├── package-lock.json             锁定依赖版本

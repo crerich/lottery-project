@@ -1,0 +1,20 @@
+{
+  "name": "星核之夜 · NOVA 年会抽奖",
+  "short_name": "NOVA 抽奖",
+  "description": "有主持人模式、抽奖音效与完整中奖记录的年会抽奖程序",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#050912",
+  "theme_color": "#050912",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
